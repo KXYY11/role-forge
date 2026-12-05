@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="角色工坊使用说明：编辑角色卡、模板、试聊、模型设置、AI 提案、版本与导出。">
+<title>使用说明 · 角色工坊</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/help.css">
+</head>
+<body class="help-body">
+<header class="help-topbar">
+  <a class="brand help-brand" href="/" aria-label="返回角色工坊首页">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-copy"><strong>角色工坊</strong><small>ROLE FORGE · USER GUIDE</small></span>
+  </a>
+  <a class="help-back" href="/">返回工作台</a>
+</header>
+
+<main class="help-main">
+  <section class="help-hero" aria-labelledby="helpTitle">
+    <div>
+      <span class="help-eyebrow">USER GUIDE</span>
+      <h1 id="helpTitle">使用说明</h1>
+      <p>从第一张角色卡，到试聊、AI 改卡与版本回滚。先分清「当前缓冲」和「已经落盘」，后面就不会迷路。</p>
+    </div>
+    <div class="help-hero-badge"><b>本地优先</b><span>角色卡与密钥留在本机</span><small>AI 只能提案，保存由你决定</small></div>
+  </section>
+
+  <nav class="help-toc" aria-label="说明目录">
+    <a href="#quickstart">快速开始</a>
+    <a href="#editing">编辑与模板</a>
+    <a href="#chat">试聊与模型</a>
+    <a href="#ai">AI 改卡</a>
+    <a href="#versions">保存与导出</a>
+    <a href="#data">数据与隐私</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+
+  <section id="quickstart" class="help-section">
+    <div class="help-section-head"><span>01</span><div><h2>三分钟做出第一张卡</h2><p>不用配置 AI，也能完成编辑、预览和导出。</p></div></div>
+    <ol class="help-steps">
+      <li><b>1</b><div><h3>新建，或从模板开始</h3><p>点顶部「新建」制作空白卡；也可以点「模板库」，在卡片网格中搜索、按分类筛选、预览骨架，再用整套模板新建。模板只是起点，之后每一块都能改。</p></div></li>
+      <li><b>2</b><div><h3>填名字，再逐块写内容</h3><p>先填名字、简介和标签，再在左侧选择「身份」「性格」「说话方式」等内容块。中间编辑框修改正文，↑ / ↓ 调整块的顺序。</p></div></li>
+      <li><b>3</b><div><h3>刷新预览，确认后保存</h3><p>点「刷新预览」查看完整效果。满意后点「保存（写入新 rev）」，才会生成一个可回滚的新版本。</p></div></li>
+    </ol>
+    <div class="help-callout"><b>先记住一个词：当前缓冲</b><p>它是你此刻正在编辑、但还没保存的卡。预览和试聊都看它；历史版本只看真正保存过的 rev。</p></div>
+  </section>
+
+  <section id="editing" class="help-section">
+    <div class="help-section-head"><span>02</span><div><h2>编辑、排序与模板</h2><p>把角色拆成容易调整的小块，而不是一整段大提示词。</p></div></div>
+    <div class="help-grid">
+      <article><h3>内容块怎么写</h3><ul><li><b>身份：</b>她是谁、与你是什么关系。</li><li><b>性格：</b>稳定脾气与处事倾向，不必堆形容词。</li><li><b>说话方式：</b>句长、语气、口癖和节奏。</li><li><b>背景：</b>会影响对话的世界与经历。</li><li><b>禁忌：</b>明确不要出现的行为。</li><li><b>示例对话：</b>用少数典型例子展示怎么接话。</li></ul></article>
+      <article><h3>顶部按钮</h3><ul><li><b>复制：</b>以当前卡另存一张，便于做变体。</li><li><b>导入：</b>读取角色工坊 JSON。</li><li><b>导出 JSON：</b>留作备份或再次导入。</li><li><b>导出 MD：</b>得到完整、可阅读的 Markdown。</li><li><b>删除：</b>删除当前卡，操作前先确认。</li></ul></article>
+    </div>
+    <p class="help-note">模板库里展开一套卡片的「预览骨架与素材」，可只插入某一块或某一句到当前卡；没有选卡时不能插入。需要预置之外的分类时，在「添加块」左侧选「自定义」。「把当前卡存为模板」会保存你的结构，供以后复用。</p>
+  </section>
+
+  <section id="chat" class="help-section">
+    <div class="help-section-head"><span>03</span><div><h2>试聊与模型设置</h2><p>试聊接任意 OpenAI 兼容接口；只配置一次，之后可逐卡测试。</p></div></div>
+    <ol class="help-steps compact">
+      <li><b>1</b><div><h3>打开「试聊 → 设置」</h3><p>填服务商给的 <code>baseUrl</code> 和 <code>apiKey</code>。常见地址形如 <code>http://127.0.0.1:8000/v1</code>，以你的服务商文档为准。</p></div></li>
+      <li><b>2</b><div><h3>拉取模型，或手填模型 ID</h3><p>点「拉取模型」，再点 model 输入框选择。刚填的新 key 可以直接用于拉取，不必先保存；服务商不支持模型列表时，仍能手填完整模型 ID。</p></div></li>
+      <li><b>3</b><div><h3>点「保存设置」，再开始试聊</h3><p>拉取成功不等于保存成功。要让试聊使用新地址、新 key 和新模型，必须再点「保存设置」。</p></div></li>
+    </ol>
+    <div class="help-callout cyan"><b>试聊吃的是当前缓冲</b><p>你可以先改几句话、立刻试聊，再决定要不要保存成 rev。「清空」会清除当前卡的试聊记录，但不删角色卡或 rev。</p></div>
+  </section>
+
+  <section id="ai" class="help-section">
+    <div class="help-section-head"><span>04</span><div><h2>让 AI 改卡，但不把控制权交出去</h2><p>AI 只返回修改提案；采纳与落盘是两个独立动作。</p></div></div>
+    <div class="help-flow" aria-label="AI 改卡流程"><span>写修改要求</span><i>→</i><span>生成提案</span><i>→</i><span>查看差异</span><i>→</i><span>采纳到缓冲</span><i>→</i><strong>手动保存</strong></div>
+    <ol class="help-steps compact">
+      <li><b>1</b><div><h3>展开「让 AI 改卡」</h3><p>写具体、可检查的要求，例如「把回答改得更简短，但保留傲娇口癖」，比「优化一下」更容易得到可用提案。</p></div></li>
+      <li><b>2</b><div><h3>逐块查看 before / after</h3><p>提案不会直接写盘。只采纳你想要的变化；不合适就忽略，原内容仍在。</p></div></li>
+      <li><b>3</b><div><h3>采纳后仍然要点保存</h3><p>「采纳」只改变当前缓冲。确认预览或试聊效果后，再点「保存（写入新 rev）」。</p></div></li>
+    </ol>
+  </section>
+
+  <section id="versions" class="help-section">
+    <div class="help-section-head"><span>05</span><div><h2>保存、回滚与导出</h2><p>每次保存都是一条新 rev，不覆盖旧版本。</p></div></div>
+    <div class="help-table-wrap"><table class="help-table"><thead><tr><th>你点的动作</th><th>立即影响什么</th><th>会写盘吗</th></tr></thead><tbody>
+      <tr><td>刷新预览</td><td>按当前缓冲重新渲染</td><td>不会</td></tr>
+      <tr><td>试聊</td><td>用当前缓冲进行对话</td><td>不写角色卡</td></tr>
+      <tr><td>拉取模型</td><td>更新 model 输入框的候选列表</td><td>不保存设置</td></tr>
+      <tr><td>采纳 AI 提案</td><td>修改当前缓冲</td><td>不会</td></tr>
+      <tr><td>保存（写入新 rev）</td><td>生成角色卡新版本</td><td><b>会</b></td></tr>
+      <tr><td>保存设置</td><td>保存接口地址、模型与密钥</td><td><b>会</b>，写 api.local.json</td></tr>
+      <tr><td>导出 JSON / MD</td><td>生成当前卡的导出文件</td><td><b>会</b>，写 exports</td></tr>
+    </tbody></table></div>
+    <p class="help-note">展开左侧「历史版本」可查看每次保存。点「回滚到这版」会把选中的旧内容直接写成一个新 rev，不抹掉后来的历史。备注可写「缩短口癖」「调整背景」等，方便以后辨认。</p>
+  </section>
+
+  <section id="data" class="help-section">
+    <div class="help-section-head"><span>06</span><div><h2>数据放在哪，什么不能分享</h2><p>默认都在角色工坊目录中，可用配置整体迁移数据目录。</p></div></div>
+    <div class="help-grid three">
+      <article><h3>cards /</h3><p>角色卡与只追加的 rev 历史。备份角色卡时优先保留这里。</p></article>
+      <article><h3>templates /</h3><p>内置模板与你保存的自定义模板。</p></article>
+      <article><h3>exports /</h3><p>导出的 JSON 与 Markdown 文件。</p></article>
+    </div>
+    <div class="help-warning"><b>api.local.json 不要发给别人</b><p>它保存本机接口配置与密钥，不会进入角色卡导出。分享角色时只发导出的 JSON / MD；不要整目录打包后公开分享。</p></div>
+    <p class="help-note">本说明页不读取角色卡、设置或密钥，也不发起 AI 请求。即使卡数据暂时打不开，这份说明仍可访问。</p>
+  </section>
+
+  <section id="faq" class="help-section">
+    <div class="help-section-head"><span>07</span><div><h2>常见问题与排错</h2><p>先看错误属于本地缺配置，还是上游服务返回。</p></div></div>
+    <div class="help-faq">
+      <details open><summary>提示「未配置：缺 model」</summary><p>这是本地检查：还没填模型。打开「试聊 → 设置」，拉取并选择模型，或手填完整模型 ID，再点「保存设置」。</p></details>
+      <details><summary>上游返回 404 / model_not_found</summary><p>这表示请求已经到服务商，但保存的模型 ID 不被接受。点「拉取模型」，选择列表里真实存在的 ID，再保存设置。不要拿序号、显示名或旧模型名代替模型 ID。</p></details>
+      <details><summary>返回 401 / Unauthorized</summary><p>检查 apiKey 是否正确、是否过期。如果你刚在输入框换了 key，拉取用的是新 key，但试聊仍用已保存的旧设置；确认后要再点「保存设置」。</p></details>
+      <details><summary>「拉取模型」失败，还能试聊吗</summary><p>可以手填。部分服务只支持 <code>/chat/completions</code>，不实现 <code>/models</code>。地址可填到 <code>/v1</code>；已经带 <code>/models</code> 或 <code>/chat/completions</code> 的地址也会自动处理。</p></details>
+      <details><summary>为什么改了卡，历史版本里看不到</summary><p>编辑、预览、试聊和采纳 AI 提案都只动当前缓冲。只有点「保存（写入新 rev）」后，历史版本才会增加。</p></details>
+      <details><summary>页面地址一定是 7810 吗</summary><p>默认是 <code>http://127.0.0.1:7810</code>。端口被占用时会自动往后找，以启动窗口打印的实际地址为准。</p></details>
+      <details><summary>能直接导入其他平台的分卡吗</summary><p>当前导入格式是角色工坊 JSON；导出提供 JSON 与完整 MD。其他平台的专用格式尚未接入。</p></details>
+    </div>
+  </section>
+
+  <footer class="help-footer"><span>角色工坊 · 本地角色卡工作台</span><a href="/">回到我的角色卡</a></footer>
+</main>
+</body>
+</html>

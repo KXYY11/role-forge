@@ -1,0 +1,14 @@
+{
+  "name": "role-forge",
+  "version": "0.1.0",
+  "description": "本机角色卡工作台：写卡 / 试聊 / AI 提案式改卡",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "probe": "node probe/__probe_m1.mjs && node probe/__probe_m2.mjs && node probe/__probe_m3.mjs && node probe/__probe_m4.mjs && node probe/__probe_m5.mjs && node probe/__probe_m6.mjs && node probe/__probe_m7.mjs"
+  }
+}

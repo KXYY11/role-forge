@@ -1,0 +1,18 @@
+# ── 本机私有：API 密钥 / 本机配置 / 本机启动脚本，绝不入仓 ──
+api.local.json
+role-forge.config.json
+launch.local.cmd
+
+# ── 本机数据：卡片、版本历史、试聊记录、导出产物 ──
+# 这些目录由 lib/conf.mjs 的 preflight() 自动创建，clone 后不需要预先存在。
+cards/
+exports/
+
+# ── 运行时与依赖 ──
+node_modules/
+runtime/
+
+# ── 日志与临时残留 ──
+*.log
+*.tmpdir/
+*.tmp

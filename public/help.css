@@ -1,0 +1,188 @@
+.help-body { padding-bottom: 42px; }
+.help-topbar {
+  position: sticky;
+  top: 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(222, 226, 236, .9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 14px 38px rgba(29, 37, 58, .09), inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px);
+}
+.help-brand { color: inherit; text-decoration: none; }
+.help-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: var(--fg);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.help-back:hover { background: #171e2e; }
+.help-main { max-width: 1080px; margin: 0 auto; }
+.help-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 34px;
+  margin: 30px 0 28px;
+  padding: 38px 40px;
+  overflow: hidden;
+  border: 1px solid #e2dcf1;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(58, 202, 220, .17), transparent 38%),
+    radial-gradient(circle at 20% 110%, rgba(149, 102, 241, .18), transparent 50%),
+    rgba(255, 255, 255, .88);
+  box-shadow: var(--shadow);
+}
+.help-eyebrow { color: #8152d4; font-size: 11px; font-weight: 750; letter-spacing: .19em; }
+.help-hero h1 { margin: 8px 0 12px; font-size: clamp(34px, 5vw, 52px); line-height: 1.14; letter-spacing: -.035em; }
+.help-hero p { max-width: 610px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
+.help-hero-badge {
+  display: flex;
+  flex: 0 0 230px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .66);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.help-hero-badge b { color: #6940b7; font-size: 19px; }
+.help-hero-badge span { font-weight: 600; }
+.help-hero-badge small { color: var(--muted); }
+.help-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 28px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .8);
+}
+.help-toc a { padding: 7px 13px; border-radius: 10px; color: #535e73; font-size: 13px; font-weight: 600; text-decoration: none; }
+.help-toc a:hover { background: var(--accent-soft); color: #6e3fc2; }
+.help-section {
+  margin-bottom: 28px;
+  padding: 28px;
+  scroll-margin-top: 110px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 12px 34px rgba(25, 34, 58, .045);
+}
+.help-section-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+.help-section-head > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #efe5ff, #e4faff);
+  color: #7548c6;
+  font-size: 12px;
+  font-weight: 750;
+}
+.help-section h2 { margin: 0 0 5px; font-size: 22px; line-height: 1.35; letter-spacing: -.015em; }
+.help-section-head p { margin: 0; color: var(--muted); }
+.help-section h3 { margin: 0 0 7px; font-size: 15px; }
+.help-section p { line-height: 1.85; }
+.help-steps { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.help-steps li { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid #e8eaf2; border-radius: 17px; background: #fafbfe; }
+.help-steps li > b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: #fff;
+  font-size: 12px;
+}
+.help-steps p { margin: 0; color: #586478; }
+.help-steps.compact { gap: 12px; }
+.help-steps.compact li { padding: 15px 17px; }
+.help-callout { margin-top: 20px; padding: 18px 20px; border-left: 4px solid #9b6cf3; border-radius: 0 15px 15px 0; background: #f6f1ff; }
+.help-callout.cyan { border-left-color: #20b7cd; background: #eefbfc; }
+.help-callout p { margin: 5px 0 0; color: #5d5570; }
+.help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.help-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.help-grid article { padding: 20px; border: 1px solid #e7eaf1; border-radius: 17px; background: #fafbfc; }
+.help-grid ul { margin: 8px 0 0; padding-left: 20px; color: #586478; }
+.help-grid li { margin: 7px 0; }
+.help-grid p { margin: 6px 0 0; color: var(--muted); }
+.help-note { margin: 20px 0 0; color: var(--muted); }
+.help-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; padding: 17px; border-radius: 16px; background: #f6f4fb; }
+.help-flow span, .help-flow strong { padding: 7px 11px; border: 1px solid #e2dced; border-radius: 10px; background: #fff; font-size: 12px; }
+.help-flow strong { border-color: #b9a4df; color: #663eb3; }
+.help-flow i { color: #9a8cae; font-style: normal; }
+.help-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+.help-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+.help-table th, .help-table td { padding: 13px 16px; border-bottom: 1px solid #e9ecf2; text-align: left; }
+.help-table th { background: #f3f1f9; color: #5c5270; font-size: 12px; }
+.help-table tr:last-child td { border-bottom: 0; }
+.help-table td:first-child { font-weight: 650; white-space: nowrap; }
+.help-table td:nth-child(2) { color: #586478; }
+.help-warning { margin-top: 20px; padding: 18px 20px; border: 1px solid #f0dce2; border-radius: 16px; background: #fff7f9; }
+.help-warning b { color: #b13c55; }
+.help-warning p { margin: 5px 0 0; color: #765a63; }
+.help-faq details { border-bottom: 1px solid #e7eaf1; }
+.help-faq details:last-child { border-bottom: 0; }
+.help-faq summary { padding: 16px 3px; cursor: pointer; font-weight: 650; }
+.help-faq details[open] summary { color: #7043bd; }
+.help-faq details p { margin: -3px 0 17px; padding: 0 16px 0 24px; color: #586478; }
+.help-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 4px 0; color: var(--muted); }
+.help-footer a { color: #7043bd; font-weight: 650; text-decoration: none; }
+code { padding: 2px 6px; border: 1px solid #e4e2ea; border-radius: 6px; background: #f4f3f7; color: #594467; font: 12px/1.5 Consolas, "SFMono-Regular", monospace; overflow-wrap: anywhere; }
+
+@media (min-width: 1500px) {
+  .help-topbar { margin-left: max(calc((100vw - 1120px) / 2), 20px); margin-right: max(calc((100vw - 1120px) / 2), 20px); }
+}
+@media (max-width: 1120px) {
+  .help-topbar { margin-left: 16px; margin-right: 16px; }
+  .help-main { margin-left: 16px; margin-right: 16px; }
+}
+@media (max-width: 720px) {
+  .help-topbar { top: 8px; gap: 8px; margin-top: 8px; padding: 10px; border-radius: 18px; }
+  .help-brand { min-width: 0; margin-right: auto; }
+  .help-brand .brand-copy small { display: none; }
+  .help-brand .brand-copy strong { font-size: 16px; white-space: nowrap; }
+  .help-brand .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
+  .help-back { min-height: 36px; padding: 7px 12px; font-size: 12px; }
+  .help-hero { display: block; margin-top: 18px; padding: 25px 22px; border-radius: 22px; }
+  .help-hero h1 { font-size: 36px; }
+  .help-hero p { font-size: 14px; }
+  .help-hero-badge { margin-top: 20px; padding: 17px; }
+  .help-toc { flex-wrap: nowrap; overflow-x: auto; padding: 9px; }
+  .help-toc a { flex: 0 0 auto; }
+  .help-section { padding: 21px 18px; border-radius: 20px; }
+  .help-section-head { gap: 11px; margin-bottom: 20px; }
+  .help-section h2 { font-size: 19px; }
+  .help-section-head p { font-size: 12px; }
+  .help-grid, .help-grid.three { grid-template-columns: 1fr; gap: 14px; }
+  .help-steps li { padding: 15px 13px; gap: 11px; }
+  .help-flow { gap: 6px; }
+  .help-flow i { display: none; }
+  .help-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

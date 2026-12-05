@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色工坊 role-forge</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-copy"><strong>角色工坊</strong><small>ROLE FORGE · LOCAL STUDIO</small></span>
+  </div>
+  <select id="cardSelect" title="选择卡" aria-label="选择角色卡"></select>
+  <button id="btnNew">新建</button>
+  <button id="btnTemplates">模板库</button>
+  <button id="btnDup">复制</button>
+  <button id="btnImport">导入</button>
+  <button id="btnExportJson">导出 JSON</button>
+  <button id="btnExportMd">导出 MD</button>
+  <button id="btnDelete" class="danger">删除</button>
+  <a class="help-link" href="/help" target="_blank" rel="noopener">使用说明</a>
+  <span id="dirty" class="dirty" hidden>未保存</span>
+</header>
+
+<section class="studio-intro" aria-labelledby="studioTitle">
+  <div class="intro-copy">
+    <div class="local-pill"><span></span>本地运行 · 你的卡只留在你的电脑</div>
+    <h1 id="studioTitle">把想法写成角色，<span>把角色写出脾气。</span></h1>
+    <p>从模板起步，逐块调整身份、性格与说话方式。每次保存都留下新版本，随时可以回头。</p>
+    <div class="intro-tags"><span>本地优先</span><span>逐版留痕</span><span>AI 只提案</span></div>
+  </div>
+  <div class="workflow" aria-label="使用流程">
+    <div class="workflow-title">一张卡的诞生</div>
+    <ol>
+      <li><b>01</b><span>写卡<small>自由编辑或套用模板</small></span></li>
+      <li><b>02</b><span>试聊<small>当前缓冲即刻生效</small></span></li>
+      <li><b>03</b><span>保存<small>确认后写入新 rev</small></span></li>
+    </ol>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="col blocks-col">
+    <div class="col-head">内容块 <span class="muted">顺序＝导出顺序</span></div>
+    <div id="metaBox" class="meta-box">
+      <label>名字<input id="metaName"></label>
+      <label>简介<input id="metaSummary" placeholder="一句话"></label>
+      <label>标签<input id="metaTags" placeholder="逗号分隔"></label>
+    </div>
+    <ul id="blockList" class="block-list"></ul>
+    <div class="add-block">
+      <select id="newKind"></select>
+      <button id="btnAddBlock">添加块</button>
+    </div>
+    <section id="templateBox" class="template-launch">
+      <div class="template-launch-head"><strong>模板库</strong><span id="tplCount" class="muted"></span></div>
+      <p>按陪伴、创作、实用等方向挑一个起点，也可以只借一段素材。</p>
+      <button id="btnTemplatesSide" class="template-open">浏览卡片式模板库 <span aria-hidden="true">→</span></button>
+      <button id="btnSaveTpl" class="template-save">把当前卡存为模板</button>
+    </section>
+    <details id="historyBox">
+      <summary>历史版本 <span id="revCount" class="muted"></span></summary>
+      <ul id="revList" class="rev-list"></ul>
+    </details>
+  </aside>
+
+  <section class="col editor-col">
+    <div class="col-head">编辑 <span id="curRev" class="muted"></span></div>
+    <div id="editorEmpty" class="muted pad">左边选一块，或添加一块。</div>
+    <div id="editorBox" hidden>
+      <div class="row">
+        <label class="grow">块标题<input id="blockTitle"></label>
+        <label>类型<select id="blockKind"></select></label>
+      </div>
+      <textarea id="blockBody" spellcheck="false" placeholder="这一块写这个角色该是什么样。随便写，不保存不落盘。"></textarea>
+      <div class="row save-row">
+        <input id="saveNote" class="grow" placeholder="这次改了什么（写进 rev 备注，可空）">
+        <button id="btnSave" class="primary">保存（写入新 rev）</button>
+      </div>
+    </div>
+    <div class="col-head preview-head">预览 <span class="muted">与导出同一份渲染器</span>
+      <button id="btnPreview">刷新预览</button>
+    </div>
+    <pre id="preview" class="preview"></pre>
+  </section>
+</main>
+
+<button id="chatFab" class="chat-fab">试聊</button>
+<section id="chatDrawer" class="chat-drawer" hidden>
+  <div class="chat-head">
+    <strong>试聊</strong><span id="chatCardName" class="muted"></span>
+    <button id="chatClear">清空</button>
+    <button id="chatSettingsBtn">设置</button>
+    <button id="chatClose">收起</button>
+  </div>
+  <div class="chat-note">试聊用的是当前缓冲，不等于已保存的 rev。</div>
+  <details class="ai-edit">
+    <summary>让 AI 改卡（只提案，你点头才落缓冲，落盘仍靠「保存」）</summary>
+    <textarea id="aiInstruction" rows="2" placeholder="比如：把她改得更毒舌一点"></textarea>
+    <div class="ai-tools">
+      <button id="aiPropose">生成提案</button>
+      <span class="grow"></span>
+      <button id="aiZoom" type="button" hidden>放大看</button>
+    </div>
+    <div id="aiDiffs"></div>
+  </details>
+  <div id="chatSettings" class="chat-settings" hidden>
+    <label>baseUrl<input id="cfgBase" placeholder="http://127.0.0.1:8000/v1"></label>
+    <div class="row model-row">
+      <label class="grow">model<input id="cfgModel" list="cfgModelList" placeholder="可手填，也可先拉取列表" autocomplete="off"></label>
+      <button id="cfgModels" type="button">拉取模型</button>
+    </div>
+    <datalist id="cfgModelList"></datalist>
+    <div id="cfgModelStatus" class="muted" aria-live="polite">填 key 和地址即可拉取；不用先保存设置。</div>
+    <label>apiKey<input id="cfgKey" type="password" placeholder="留空＝不改旧密钥" autocomplete="off"></label>
+    <button id="cfgSave">保存设置</button>
+    <div class="muted">只写本机 api.local.json；不进导出、不进日志。未配置也能编辑卡。</div>
+  </div>
+  <div id="chatLog" class="chat-log"></div>
+  <div class="chat-input">
+    <textarea id="chatText" rows="2" placeholder="说点什么，回车发送"></textarea>
+    <button id="chatSend" class="primary">发送</button>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<dialog id="templateGallery" class="template-gallery" aria-labelledby="templateGalleryTitle">
+  <div class="gallery-shell">
+    <header class="gallery-head">
+      <div>
+        <span class="gallery-eyebrow">TEMPLATE LIBRARY</span>
+        <h2 id="templateGalleryTitle">选一个起点，再把它改成你的角色。</h2>
+        <p>模板只是可编辑的骨架。预览后可整套新建，也可以只插入一块或一句素材。</p>
+      </div>
+      <button id="tplClose" class="gallery-close" aria-label="关闭模板库">×</button>
+    </header>
+    <div class="gallery-tools">
+      <label class="tpl-search"><span class="sr-only">搜索模板</span><input id="tplSearch" type="search" placeholder="搜索名字、用途或素材…" autocomplete="off"></label>
+      <div id="tplFilters" class="tpl-filters" role="group" aria-label="模板分类"></div>
+    </div>
+    <div id="tplList" class="tpl-grid"></div>
+    <div id="tplEmpty" class="tpl-empty" hidden>没有匹配的模板，换个关键词或分类试试。</div>
+  </div>
+</dialog>
+<input type="file" id="filePicker" accept=".json" hidden>
+<script src="/static/app.js"></script>
+</body>
+</html>
